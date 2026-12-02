@@ -6,4 +6,11 @@ updates:
       interval: "weekly"  # Checks for updates every week
     commit-message:
       prefix: "deps"  # Prefix for pull request titles
+    # pyopenms stays at 3.2.0: ms2query 1.5.3 needs numpy<1.25 (through
+    # matchms<=0.26.4), and every later pyopenms wheel on PyPI asks for a newer
+    # NumPy, so pip cannot install requirements.txt with it (see CLAUDE.app.md).
+    # Drop this entry when MS2Query allows a newer NumPy.
+    ignore:
+      - dependency-name: "pyopenms"
+        versions: [">=3.3"]
     open-pull-requests-limit: 5  # Limit the number of open PRs at a time
