@@ -41,7 +41,7 @@ scikit-learn
 timsrust_pyo3==0.4.1
 
 # Reads app.yaml, the app spec (utils/app_spec.py)
-pyyaml>=6.0
+pyyaml>=6.0.4
 # Not imported directly; pinned at the releases with current security fixes.
 tornado==6.6
 requests==2.33.0
