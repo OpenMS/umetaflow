@@ -10,7 +10,15 @@ updates:
     # matchms<=0.26.4), and every later pyopenms wheel on PyPI asks for a newer
     # NumPy, so pip cannot install requirements.txt with it (see CLAUDE.app.md).
     # Drop this entry when MS2Query allows a newer NumPy.
+    # numpy stays at 1.24.4 for the same reason (matchms<=0.26.4 needs
+    # numpy<1.25). Pillow 13 is not allowed by Streamlit 1.54 (pillow<13).
+    # Drop these entries when MS2Query allows a newer NumPy and a Streamlit
+    # upgrade lifts the Pillow cap.
     ignore:
       - dependency-name: "pyopenms"
         versions: [">=3.3"]
+      - dependency-name: "numpy"
+        versions: [">=1.25"]
+      - dependency-name: "pillow"
+        versions: [">=13"]
     open-pull-requests-limit: 5  # Limit the number of open PRs at a time
