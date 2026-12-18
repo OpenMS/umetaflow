@@ -25,7 +25,7 @@ rq>=3.0.1
 # Umetaflow specific
 streamlit-plotly-events==0.0.6
 pyteomics==4.7.5
-ms2query==1.5.3
+ms2query==1.5.4
 rdkit==2023.9.4
 # Needed by ms2deepscore (MS2Query). From 2.6 on, run_ms2query.py allowlists
 # the numpy types in its model file for torch.load's weights-only check.
