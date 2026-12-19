@@ -836,9 +836,11 @@ class Workflow(WorkflowManager):
                 for file_name in selected_files
             ]
 
-        if len(mzML) == 0:
+        # FeatureLinkerUnlabeledKD needs at least two feature maps, so one file
+        # used to fail late with "At least two maps must be given!".
+        if len(mzML) < 2:
             self.logger.log(
-                "ERROR: Select at leat two mzML files to run this workflow."
+                "ERROR: Select at least two mzML files to run this workflow."
             )
             return False
 
