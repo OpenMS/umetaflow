@@ -134,6 +134,8 @@ ci:
   # MS2Query pins numpy<1.25, which has no wheels for Python 3.12, so
   # UmetaFlow stays on the Python in .python-version (3.11) until it moves.
   python_release: false
+  # Held back for MS2Query (numpy<1.25); see .github/dependabot.yml.
+  dependabot_holds: [pyopenms, numpy, pyarrow, streamlit]
 
 sync:
   app_owned:
