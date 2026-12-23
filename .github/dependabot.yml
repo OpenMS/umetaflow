@@ -14,9 +14,15 @@ updates:
     # numpy<1.25). Pillow 13 is not allowed by Streamlit 1.54 (pillow<13).
     # Drop these entries when MS2Query allows a newer NumPy and a Streamlit
     # upgrade lifts the Pillow cap.
+    # pyopenms 3.2.0.1 has Windows wheels only, so pip on Linux and macOS
+    # (CI, Docker images, desktop builds) cannot install it.
+    # ms2query 1.5.4 requires torch<2.6, while requirements.txt pins torch
+    # 2.15.0; stay on 1.5.3 until a later MS2Query allows a current torch.
     ignore:
       - dependency-name: "pyopenms"
-        versions: [">=3.3"]
+        versions: [">=3.3", "3.2.0.1"]
+      - dependency-name: "ms2query"
+        versions: ["1.5.4"]
       - dependency-name: "numpy"
         versions: [">=1.25"]
       - dependency-name: "pillow"
