@@ -12,7 +12,8 @@ pyopenms==3.2.0
 pyopenms_viz==0.1.5
 # Same pin as the template (its Viewer and src/viz/ need this release)
 openms-insight==0.7.15
-streamlit==1.68.0
+# 1.65.0 is the last Streamlit that allows numpy<1.25 (MS2Query, above)
+streamlit==1.65.0
 streamlit-js-eval==1.0.0
 xlsxwriter
 # Same pin as the streamlit-template: pyarrow 26 needs NumPy 2 (numpy is pinned

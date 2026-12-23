@@ -31,44 +31,23 @@ updates:
       # UmetaFlow: pyopenms stays at 3.2.0 and numpy at 1.24.4, because
       # ms2query 1.5.3 needs numpy<1.25 (through matchms<=0.26.4) and every
       # later pyopenms wheel asks for a newer NumPy (see CLAUDE.app.md). Drop
-      # these two when MS2Query allows a newer NumPy.
+      # these when MS2Query allows a newer NumPy. Streamlit 1.66 and later need
+      # numpy>=1.25 too, and pyarrow 24 and later need NumPy 2.
       - dependency-name: "pyopenms"
         versions: [">=3.3"]
       - dependency-name: "numpy"
         versions: [">=1.25"]
-      # pyarrow 24 and later need NumPy 2 (see requirements.txt).
+      - dependency-name: "streamlit"
+        versions: [">=1.66"]
       - dependency-name: "pyarrow"
         versions: [">=24"]
-      - dependency-name: "altair"
-        versions: [">=7"]
-      - dependency-name: "anyio"
-        versions: [">=5"]
-      - dependency-name: "click"
-        versions: [">=9"]
-      - dependency-name: "itsdangerous"
-        versions: [">=3"]
-      - dependency-name: "pandas"
-        versions: [">=4"]
+      # Streamlit 1.65.0's caps on the packages pinned here
       - dependency-name: "pillow"
-        versions: [">=14"]
+        versions: [">=13"]
       - dependency-name: "protobuf"
         versions: [">=8"]
-      - dependency-name: "pydeck"
-        versions: [">=1"]
-      - dependency-name: "python-multipart"
-        versions: [">=1"]
       - dependency-name: "requests"
         versions: [">=3"]
-      - dependency-name: "starlette"
-        versions: [">=2"]
-      - dependency-name: "typing-extensions"
-        versions: [">=5"]
-      - dependency-name: "uvicorn"
-        versions: [">=1"]
-      - dependency-name: "watchdog"
-        versions: [">=8"]
-      - dependency-name: "websockets"
-        versions: [">=18"]
     open-pull-requests-limit: 5
   - package-ecosystem: "github-actions"
     directory: "/"
