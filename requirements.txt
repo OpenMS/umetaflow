@@ -10,8 +10,10 @@ plotly==6.0.0
 psutil==7.2.2
 pyopenms==3.2.0
 pyopenms_viz==0.1.5
-openms-insight==0.3.1
-streamlit==1.54.0
+# Same pin as the template (its Viewer and src/viz/ need this release)
+openms-insight==0.7.15
+# 1.65.0 is the last Streamlit that allows numpy<1.25 (MS2Query, above)
+streamlit==1.65.0
 streamlit-js-eval==1.0.0
 xlsxwriter
 # Same pin as the streamlit-template: pyarrow 26 needs NumPy 2 (numpy is pinned
@@ -19,7 +21,7 @@ xlsxwriter
 pyarrow==23.0.1
 
 # Redis Queue dependencies (for online mode)
-redis>=5.0.0
+redis>=8.2.0
 rq>=3.0.1
 
 # Umetaflow specific
@@ -48,7 +50,7 @@ requests==2.34.2
 urllib3==2.8.0
 pillow==12.3.0
 certifi==2026.11.20
-protobuf==6.33.5
+protobuf==7.37.0
 
 # Writes the processing report of a run as PDF (src/workflow/processing_report.py)
 reportlab>=4.0

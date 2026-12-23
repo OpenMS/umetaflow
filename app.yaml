@@ -112,6 +112,13 @@ deploy:
   images: [full-amd64, simple-amd64, full-arm64]
   desktop:
   - windows
+  # The desktop app's values (build-desktop-app.yaml reads them)
+  desktop_app:
+    name: UmetaFlow
+    # Every TOPP tool the workflow runs; FileConverter converts Thermo .raw input
+    topp_tools: [HighResPrecursorMassCorrector, MapRTTransformer, FileFilter, FileConverter, FeatureFinderMetabo, MapAlignerPoseClustering, MetaboliteAdductDecharger, FeatureFinderMetaboIdent, FeatureLinkerUnlabeledKD, IDMapper, SiriusExport, GNPSExport, MetaboliteSpectralMatcher]
+    # Opens every page, runs the workflows and checks their results
+    e2e_scenarios: [tests/e2e/electron-workflows.js]
   online_deployment: false
 
 # Optional CI checks, all on by default. An app with few CI minutes turns off
@@ -119,13 +126,22 @@ deploy:
 # ci:
 #   kind_tests: false             # kind deployments behind nginx and Traefik
 #   apptainer: false              # Apptainer test and SIF
+#   pr_images_always: false       # build images on a PR only when an image file changes
 #   example_workflow_tests: false # workflow-tests.yml (template example)
 #   openms_release: false         # PRs for new OpenMS releases
+#   python_release: false         # PRs for new Python versions
+ci:
+  # MS2Query pins numpy<1.25, which has no wheels for Python 3.12, so
+  # UmetaFlow stays on the Python in .python-version (3.11) until it moves.
+  python_release: false
+  # Held back for MS2Query (numpy<1.25); see .github/dependabot.yml.
+  dependabot_holds: [pyopenms, numpy, pyarrow, streamlit]
 
 sync:
   app_owned:
   - app.yaml
   - app.py
+  - .python-version
   - settings.json
   - default-parameters.json
   - presets.json
@@ -137,6 +153,10 @@ sync:
   - k8s/overlays/*
   - CLAUDE.app.md
   - conda-requirements.txt
+  # UmetaFlow keeps its own requirements.txt: MS2Query needs numpy<1.25 and
+  # pyopenms 3.2.0, which the template's lock file cannot install with
+  - requirements.txt
+  - parameter-names.json
   # UmetaFlow's own code
   - src/UmetaFlowTOPPWorkflow.py
   - src/dataframes.py
@@ -177,5 +197,7 @@ sync:
   - tests/test_tasks.py
   - tests/test_workspace_sync.py
   - tests/test_workspace_selector.py
+  - tests/test_captcha_pages.py
+  - tests/test_workflow_import.py
   - contributors.json
   - dependency-licenses.json

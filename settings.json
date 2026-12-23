@@ -55,7 +55,9 @@
         "max_file_gb": 50,
         "max_workspace_gb": 200,
         "chunk_mb": 32,
-        "workflows": {"umetaflow": "src.UmetaFlowTOPPWorkflow:Workflow"}
+        "workflows": {
+            "umetaflow": "src.UmetaFlowTOPPWorkflow:Workflow"
+        }
     },
     "max_threads": {
         "local": "auto",
@@ -66,5 +68,11 @@
         "max_download_gb_online": 50,
         "allowed_hosts": [],
         "parallel_downloads": 4
-    }
+    },
+    "preload": [
+        "polars",
+        "pandas",
+        "pyopenms",
+        "openms_insight"
+    ]
 }
