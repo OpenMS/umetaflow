@@ -34,7 +34,7 @@ rdkit==2023.9.4
 # 2.15.0+cpu from this index where it exists and PyPI's 2.15.0 elsewhere
 # (macOS); a pin with "+cpu" has no macOS wheel.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.15.0
+torch==2.16.0+cpu
 scikit-learn
 # Reads Bruker timsTOF .d folders (TDF) for the conversion to mzML
 # (src/python-tools/bruker_to_mzml.py). Open-source, no vendor library.
